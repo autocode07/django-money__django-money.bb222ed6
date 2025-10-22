@@ -10,7 +10,7 @@ from ..utils import MONEY_CLASSES
 register = template.Library()
 
 
-class MoneyLocalizeNode(template.Node):
+class MoneyLocalizeNode():
     def __repr__(self):
         return "<MoneyLocalizeNode %d %s>" % (self.money.amount, self.money.currency)
 
@@ -62,28 +62,8 @@ class MoneyLocalizeNode(template.Node):
         raise TemplateSyntaxError("Wrong number of input data to the tag.")
 
     def render(self, context):
-
-        money = self.money.resolve(context) if self.money else None
-        amount = self.amount.resolve(context) if self.amount else None
-        currency = self.currency.resolve(context) if self.currency else None
-
-        if money is not None:
-            if not isinstance(money, MONEY_CLASSES):
-                raise TemplateSyntaxError('The variable "money" must be an instance of Money.')
-
-        elif amount is not None and currency is not None:
-            money = Money(Decimal(str(amount)), str(currency))
-        else:
-            raise TemplateSyntaxError("You must define both variables: amount and currency.")
-
-        money.use_l10n = self.use_l10n
-
-        if self.var_name is None:
-            return str(money)
-
-        # as <var_name>
-        context[self.var_name.token] = money
-        return ""
+        """TODO: Implement this function"""
+        pass
 
 
 @register.tag

@@ -15,7 +15,8 @@ class ExchangeBackend(models.Model):
     base_currency = models.CharField(max_length=3)
 
     def __str__(self):
-        return self.name
+        """TODO: Implement this function"""
+        pass
 
     def clear_rates(self):
         self.rates.all().delete()

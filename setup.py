@@ -42,8 +42,8 @@ extras_requirements = {
 
 
 def read(fname):
-    file_path = os.path.join(os.path.dirname(__file__), fname)
-    return codecs.open(file_path, encoding="utf-8").read()
+    """TODO: Implement this function"""
+    pass
 
 
 def find_version():

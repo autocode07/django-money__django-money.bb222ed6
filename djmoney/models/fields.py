@@ -67,8 +67,8 @@ def validate_money_value(value):
       - Money instances
       - Pairs of numeric value and currency. Currency can't be None.
     """
-    if isinstance(value, (list, tuple)) and (len(value) != 2 or value[1] is None):
-        raise ValidationError("Invalid value for MoneyField: %(value)s.", code="invalid", params={"value": value})
+    """TODO: Implement this function"""
+    pass
 
 
 def get_currency(value):
