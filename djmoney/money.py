@@ -76,9 +76,11 @@ class Money(DefaultMoney):
         return result
 
     def __rtruediv__(self, other):
-        # Backported from py-moneyd, non released bug-fix
-        # https://github.com/py-moneyed/py-moneyed/blob/c518745dd9d7902781409daec1a05699799474dd/moneyed/classes.py#L217-L218
-        raise TypeError("Cannot divide non-Money by a Money instance.")
+        """TODO: Implement this function"""
+        result = super().__rtruediv__(other)
+        if isinstance(result, self.__class__):
+            result.decimal_places = self._fix_decimal_places(other)
+        return result
 
     @property
     def is_localized(self):
